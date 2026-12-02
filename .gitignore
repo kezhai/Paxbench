@@ -1,9 +1,8 @@
+# Local runs and reviewer material
 /results/
 /tests/
 /rebuttal/
 /command/
-
-# Reviewer follow-up experiments are kept outside the public benchmark pipeline.
 /reviewer_analysis/
 /src/paxbench/reviewer/
 
@@ -16,18 +15,16 @@ features/
 configs/
 configs_local/
 *.slurm
-data/*
-!data/demo/
-!data/demo/**
-!data/results/
-data/results/*
-!data/results/demo/
-data/results/demo/*
-!data/results/demo/fusion_sets.tsv
-!data/results/demo/runs.tsv
-!data/results/demo/repeated_results.tsv
-!data/results/demo/validation_selection.tsv
-!data/results/demo/results.tsv
+
+# Publish demo inputs and TSV result tables.
+/data/**
+!/data/demo/
+!/data/demo/**
+!/data/results/
+!/data/results/demo/
+!/data/results/demo/*.tsv
+
+# Heavy artifacts and caches
 *.npz
 *.pkl
 *.pt

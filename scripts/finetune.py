@@ -7,7 +7,7 @@ from paxbench.finetuning import run_finetuning_cli
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run unified Paxbench finetuning.")
+    parser = argparse.ArgumentParser(description="Fine-tune a PaxBench model with LoRA.")
     parser.add_argument("--model", choices=["esm", "calm", "mrnabert", "evo2"], default="esm")
     parser.add_argument("--data", required=True)
     parser.add_argument("--output", required=True)

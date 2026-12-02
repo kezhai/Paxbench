@@ -12,7 +12,13 @@ conda activate paxbench
 pip install -e .
 ```
 
-This environment supports ESM2, ESMC, CaLM, DNABERT2, mRNABERT, embedding + ML, zero-shot, LoRA, and evaluation.
+```bash
+# ESMC 300M and 600M in a separate environment
+conda create -n paxbench-esmc python=3.12 pip
+conda activate paxbench-esmc
+python -m pip install -e . "esm>=3.4.1" "transformers>=5.16"
+python -c 'from transformers import AutoConfig; AutoConfig.for_model("esmc")'
+```
 
 Evo2 must be installed and run in a separate Linux CUDA environment. Follow the official Evo2 full install instructions from [ArcInstitute/evo2](https://github.com/ArcInstitute/evo2#installation):
 
@@ -24,11 +30,7 @@ pip install evo2
 pip install -e .
 ```
 
-Keep the environments separate:
-
-- Use `paxbench` for ESM2, ESMC, CaLM, DNABERT2, and mRNABERT.
-- Use the Evo2 environment only for Evo2 commands.
-- Run the same Paxbench CLI from the relevant activated environment.
+Run the same PaxBench CLI from the environment for the model you are using.
 
 ## Benchmark Schema
 
@@ -86,7 +88,7 @@ Five files are written to `data/results/demo/`:
 - `runs.tsv`: every combination, learner, seed, partition, and metric.
 - `repeated_results.tsv`: three-seed means and standard deviations.
 - `validation_selection.tsv`: configurations selected using validation only.
-- `results.tsv`: locked test results used to regenerate the main comparison.
+- `results.tsv`: test results for the selected configurations.
 
 Download the released table to run the full benchmark. Use a separate representation cache from the demo:
 
@@ -123,8 +125,6 @@ combinations before applying the same three-repeat aggregation and validation
 selection.
 
 Zero-shot and LoRA are available through `scripts/run_benchmark.py`.
-
-The released table includes the benchmark splits. To audit sequence identity across a split, install MMseqs2 and see `python scripts/split_audit.py --help`.
 
 ## License
 

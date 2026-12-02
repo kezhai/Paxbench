@@ -7,7 +7,7 @@ from paxbench.zeroshot import run_zeroshot_cli
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run unified Paxbench zero-shot scoring.")
+    parser = argparse.ArgumentParser(description="Score sequences with a PaxBench model without fine-tuning.")
     parser.add_argument("--model", choices=["esm", "calm", "mrnabert", "evo2"], default="esm")
     parser.add_argument("--data", required=True)
     parser.add_argument("--output", required=True)

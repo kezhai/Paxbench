@@ -134,7 +134,7 @@ def validation_selected_rows(
         & summary["learner"].eq(selected["learner"])
     ]
     if len(test) != 1:
-        raise ValueError(f"Expected one locked test row for {split_column}/{selection_group}")
+        raise ValueError(f"Expected one test result for the selected {split_column}/{selection_group} configuration")
     return selected, test.iloc[0]
 
 

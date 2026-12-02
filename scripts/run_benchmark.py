@@ -99,7 +99,7 @@ def failure_row(*, mode: str, model: str, learner: str, error: Exception) -> dic
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run Paxbench models and benchmark modes.")
+    parser = argparse.ArgumentParser(description="Evaluate PaxBench models individually.")
     parser.add_argument("--data", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--models", nargs="+", choices=MODEL_CHOICES, required=True)

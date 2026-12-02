@@ -284,19 +284,14 @@ def run_reproduction(args: argparse.Namespace) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description=(
-            "Extract model representations, run multimodal comparisons, "
-            "aggregate repeats, select on validation, and regenerate main analyses."
-        )
-    )
+    parser = argparse.ArgumentParser(description="Reproduce the frozen-embedding fusion results.")
     parser.add_argument(
         "--mode",
         choices=("paper", "matched"),
         default="paper",
         help=(
-            "paper uses all observations available to each feature set; matched "
-            "uses the shared selected-model intersection"
+            "'paper' uses the samples available for each feature set. "
+            "'matched' uses the same samples for all feature sets."
         ),
     )
     parser.add_argument("--data", default="data/demo/paxbench_demo.tsv")
@@ -311,7 +306,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--feature-sets",
         nargs="+",
-        help="defaults to every standard combination supported by --models",
+        help="By default, test each model and all cross-level combinations.",
     )
     parser.add_argument(
         "--learners",
